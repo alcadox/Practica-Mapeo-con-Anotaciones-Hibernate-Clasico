@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- 1. CONEXIÓN A LA BASE DE DATOS -->
+        <!-- Driver: Quién gestiona la conexión (MySQL en este caso) -->
+        <property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+
+        <!-- URL: Dónde está la BBDD. -->
+        <property name="connection.url">jdbc:mysql://localhost:3306/practica</property>
+
+        <!-- Credenciales: Usuario y contraseña de vuestro MySQL -->
+        <property name="connection.username">practica</property>
+        <property name="connection.password">practica</property>
+
+        <!-- 2. POOL DE CONEXIONES (Opcional pero recomendado) -->
+        <!-- Tamaño del pool: Cuántas conexiones mantenemos vivas para no abrir/cerrar constantemente -->
+        <property name="connection.pool_size">1</property>
+
+        <!-- 3. DIALECTO SQL -->
+        <!-- Hibernate intenta adivinarlo, pero es mejor ser explícito.-->
+        <property name="dialect">org.hibernate.dialect.MySQLDialect</property>
+
+        <!-- 4. GESTIÓN DEL ESQUEMA (Cuidado con esto) -->
+        <!-- "update": Si la tabla no existe, la crea. Si existe, intenta actualizar columnas nuevas.
+             "create": BORRA todo al iniciar y lo vuelve a crear (Peligroso).
+             "validate": Solo comprueba que Java y BBDD coinciden, si no, da error. -->
+        <property name="hbm2ddl.auto">update</property>
+
+        <!-- 5. LOGS Y VISUALIZACIÓN -->
+        <!-- Muestra en la consola las sentencias SQL que Hibernate genera por debajo -->
+        <property name="show_sql">true</property>
+        <!-- Formatea el SQL para que sea legible (con saltos de línea) -->
+        <property name="format_sql">true</property>
+
+        <!-- 6. REGISTRO DE ENTIDADES (Mapping) -->
+        <!-- Aquí "presentamos" nuestras clases a Hibernate.
+             IMPORTANTE: Debéis poner el nombre completo Paquete.Clase -->
+        <mapping class="entidades.Empleado"/>
+        <mapping class="entidades.Departamento"/>
+
+    </session-factory>
+</hibernate-configuration>
